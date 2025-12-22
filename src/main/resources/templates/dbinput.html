@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Database Input Form</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylesheets/main.css" th:href="@{/stylesheets/main.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Add Custom String to Database</h1>
+
+    <div th:if="${error}" class="alert alert-error">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form action="/dbinput" method="post">
+        <div>
+            <label for="userInput">Enter any string (max 50 chars):</label>
+            <input type="text" id="userInput" name="userInput" maxlength="50" required />
+        </div>
+        <button type="submit">Add to Database</button>
+    </form>
+
+    <p><a href="/database">View all database records</a></p>
+    <p><a href="/">Return to Home</a></p>
+</div>
+</body>
+</html>

@@ -1,13 +1,28 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'db')}">
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Database Records</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylesheets/main.css" th:href="@{/stylesheets/main.css}" />
+</head>
 <body>
-
 <div class="container">
-    <h1>Database Output</h1>
-    <ul th:each="record : ${records}">
-        <li th:text="${record}"/>
-    </ul>
-</div>
+    <h1>Database Records</h1>
+    <p>Each refresh adds a new timestamp and random string to the database.</p>
 
+    <div th:if="${records != null and !records.isEmpty()}">
+        <h3>All Records (Newest First):</h3>
+        <ul>
+            <li th:each="record : ${records}" th:text="${record}"></li>
+        </ul>
+    </div>
+
+    <div th:if="${records == null or records.isEmpty()}">
+        <p>No records found in the database.</p>
+    </div>
+
+    <a href="/">Return to Home</a> |
+    <a href="/dbinput">Add Custom Input</a>
+</div>
 </body>
 </html>
